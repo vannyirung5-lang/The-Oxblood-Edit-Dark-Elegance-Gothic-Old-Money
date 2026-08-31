@@ -1,0 +1,13 @@
+# THE OXBLOOD EDIT
+# Official Search Crawler Directives & Robots Specification
+# https://theoxbloodedit.com
+
+User-agent: *
+Allow: /
+Disallow: /#admin
+Disallow: /admin
+Disallow: /api/
+
+# Host and Canonical Sitemap
+Host: https://theoxbloodedit.com
+Sitemap: https://theoxbloodedit.com/sitemap.xml

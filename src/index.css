@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+@theme {
+  --color-black: #0A0A0A;
+  --color-charcoal: #1A1A1A;
+  --color-oxblood: #5C0A0A;
+  --color-oxblood-dk: #3D0707;
+  --color-bone: #F5F5F0;
+  --color-gold: #D4AF37;
+  --color-grey: #9A9A9A;
+
+  --font-cinzel: "Cinzel", Georgia, serif;
+  --font-playfair: "Playfair Display", Georgia, serif;
+  --font-inter: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+:root {
+  --black: #0A0A0A;
+  --charcoal: #1A1A1A;
+  --oxblood: #5C0A0A;
+  --oxblood-dk: #3D0707;
+  --bone: #F5F5F0;
+  --gold: #D4AF37;
+  --grey: #9A9A9A;
+}
+
+body {
+  background-color: var(--black);
+  color: var(--bone);
+  font-family: var(--font-inter);
+  overflow-x: hidden;
+  width: 100%;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  overflow-x: hidden;
+  width: 100%;
+  scroll-behavior: smooth;
+}
+
+/* iOS Safari prevent zoom on focus */
+@media screen and (max-width: 768px) {
+  input, select, textarea {
+    font-size: 16px !important;
+  }
+}
+
+/* Typography Utility Classes */
+.font-display {
+  font-family: var(--font-cinzel), serif;
+}
+
+.font-headline {
+  font-family: var(--font-playfair), Georgia, serif;
+}
+
+.font-body {
+  font-family: var(--font-inter), sans-serif;
+}
+
+/* Custom Film Grain Texture */
+.grain-overlay {
+  position: relative;
+}
+.grain-overlay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.035'/%3E%3C/svg%3E");
+  z-index: 1;
+}
+
+/* Subtle luxury scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0A0A0A;
+}
+::-webkit-scrollbar-thumb {
+  background: #1A1A1A;
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #5C0A0A;
+}
+
+/* Hide scrollbars for clean horizontal tab scrolling while maintaining swipe gesture */
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* Chiaroscuro vignette */
+.chiaroscuro-gradient {
+  background: radial-gradient(circle at 75% 50%, rgba(26, 26, 26, 0.4) 0%, rgba(10, 10, 10, 0.95) 75%, #0A0A0A 100%);
+}
+
+.oxblood-fade-edge {
+  border-color: rgba(92, 10, 10, 0.35);
+}
+

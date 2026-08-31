@@ -1,0 +1,205 @@
+{
+  "entities": {
+    "Article": {
+      "title": "Article",
+      "description": "Editorial articles and long-form journal entries for The Oxblood Edit",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 256 },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "excerpt": { "type": "string", "maxLength": 1000 },
+        "body": { "type": "string", "minLength": 1, "maxLength": 50000 },
+        "category": { "type": "string", "enum": ["Fashion", "Beauty", "Interiors", "Thrift", "Editorial"] },
+        "market": { "type": "string", "enum": ["US", "UK", "Both"] },
+        "status": { "type": "string", "enum": ["draft", "published", "archived"] },
+        "publishDate": { "type": "string", "format": "date-time" },
+        "author": { "type": "string", "maxLength": 128 },
+        "readTime": { "type": "string", "maxLength": 64 },
+        "heroImage": { "type": "string", "maxLength": 2048 },
+        "altText": { "type": "string", "maxLength": 512 },
+        "tags": { "type": "array", "maxLength": 20 },
+        "seoTitle": { "type": "string", "maxLength": 256 },
+        "metaDescription": { "type": "string", "maxLength": 512 },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "title", "slug", "body", "category", "market", "status", "publishDate", "author", "heroImage"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Editorial category taxonomy pillars",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "name": { "type": "string", "maxLength": 128 },
+        "slug": { "type": "string", "maxLength": 64 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "order": { "type": "number" },
+        "heroImage": { "type": "string", "maxLength": 2048 }
+      },
+      "required": ["id", "name", "slug", "description", "order"]
+    },
+    "Tag": {
+      "title": "Tag",
+      "description": "Taxonomy keywords and tagging system",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "name": { "type": "string", "maxLength": 64 },
+        "slug": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "name", "slug"]
+    },
+    "Media": {
+      "title": "Media",
+      "description": "Editorial photo archives and media assets",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 256 },
+        "url": { "type": "string", "maxLength": 2048 },
+        "alt": { "type": "string", "maxLength": 512 },
+        "category": { "type": "string", "maxLength": 64 },
+        "aspectRatio": { "type": "string", "maxLength": 32 },
+        "credit": { "type": "string", "maxLength": 256 },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "url", "title"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Official The Oxblood Edit products and digital dossiers",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "name": { "type": "string", "maxLength": 256 },
+        "subtitle": { "type": "string", "maxLength": 256 },
+        "price": { "type": "number" },
+        "priceFormatted": { "type": "string", "maxLength": 64 },
+        "type": { "type": "string", "enum": ["free", "paid"] },
+        "description": { "type": "string", "maxLength": 2000 },
+        "details": { "type": "array", "maxLength": 20 },
+        "url": { "type": "string", "maxLength": 2048 },
+        "image": { "type": "string", "maxLength": 2048 },
+        "badge": { "type": "string", "maxLength": 64 },
+        "active": { "type": "boolean" },
+        "order": { "type": "number" }
+      },
+      "required": ["id", "name", "price", "type", "url", "image", "active", "order"]
+    },
+    "AffiliateLink": {
+      "title": "AffiliateLink",
+      "description": "Curated hardware, silk foundations, and accessories with verified affiliate disclosures",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "title": { "type": "string", "maxLength": 256 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "url": { "type": "string", "maxLength": 2048 },
+        "imageUrl": { "type": "string", "maxLength": 2048 },
+        "category": { "type": "string", "maxLength": 64 },
+        "market": { "type": "string", "enum": ["US", "UK", "Both"] },
+        "priceEstimate": { "type": "string", "maxLength": 64 },
+        "retailer": { "type": "string", "maxLength": 128 },
+        "active": { "type": "boolean" },
+        "order": { "type": "number" }
+      },
+      "required": ["id", "title", "url", "imageUrl", "category", "market", "active", "order"]
+    },
+    "HomepageSection": {
+      "title": "HomepageSection",
+      "description": "Configurable layout sections for the editorial homepage",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "title": { "type": "string", "maxLength": 128 },
+        "subtitle": { "type": "string", "maxLength": 256 },
+        "enabled": { "type": "boolean" },
+        "order": { "type": "number" }
+      },
+      "required": ["id", "title", "enabled", "order"]
+    },
+    "Setting": {
+      "title": "Setting",
+      "description": "Global application branding, contacts, and configuration",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "key": { "type": "string", "maxLength": 128 },
+        "value": { "type": "string", "maxLength": 4096 },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "key", "value"]
+    },
+    "Lead": {
+      "title": "Lead",
+      "description": "Newsletter and starter kit opt-in email archives",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 256 },
+        "market": { "type": "string", "enum": ["US", "UK", "Both"] },
+        "source": { "type": "string", "maxLength": 128 },
+        "capturedAt": { "type": "string" }
+      },
+      "required": ["email", "capturedAt"]
+    },
+    "User": {
+      "title": "User",
+      "description": "User profile with role-based access information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 256 },
+        "displayName": { "type": "string", "maxLength": 128 },
+        "role": { "type": "string", "enum": ["admin", "editor", "reader"] },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["uid", "email", "role"]
+    }
+  },
+  "firestore": {
+    "/articles/{articleId}": {
+      "schema": "Article",
+      "description": "Published and draft editorial articles"
+    },
+    "/categories/{categoryId}": {
+      "schema": "Category",
+      "description": "Editorial category taxonomy"
+    },
+    "/tags/{tagId}": {
+      "schema": "Tag",
+      "description": "Taxonomy tags"
+    },
+    "/media/{mediaId}": {
+      "schema": "Media",
+      "description": "Editorial photography archive"
+    },
+    "/products/{productId}": {
+      "schema": "Product",
+      "description": "Digital editorial products and dossiers"
+    },
+    "/affiliateLinks/{linkId}": {
+      "schema": "AffiliateLink",
+      "description": "Curated affiliate hardware and wardrobe links"
+    },
+    "/homepageSections/{sectionId}": {
+      "schema": "HomepageSection",
+      "description": "Homepage section visibility and ordering"
+    },
+    "/settings/{settingId}": {
+      "schema": "Setting",
+      "description": "Application settings and brand configurations"
+    },
+    "/leads/{leadId}": {
+      "schema": "Lead",
+      "description": "Captured starter kit leads and subscribers"
+    },
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile and role definitions"
+    }
+  }
+}

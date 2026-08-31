@@ -1,0 +1,7 @@
+{
+  "name": "The Oxblood Edit",
+  "description": "A luxury digital editorial media and commerce platform for dark elegance, vamp romantic fashion, gothic old money, thrifted luxury, dark beauty, and moody interiors.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
+
