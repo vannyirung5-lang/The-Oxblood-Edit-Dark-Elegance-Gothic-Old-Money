@@ -64,7 +64,7 @@ function setup() {
   targets.forEach((el) => io.observe(el));
 
   // Count-up for stat numbers (no data-count: tag the big gold numbers)
-  document.querySelectorAll<HTMLElement>('.font-display').forEach((el) => {
+  document.querySelectorAll<HTMLElement>('[data-stat] .font-display, #home .font-display').forEach((el) => {
     const t = el.textContent?.trim() || '';
     if (/^\d+$/.test(t) && t.length <= 3) {
       el.dataset.count = t;

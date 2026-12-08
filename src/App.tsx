@@ -237,7 +237,7 @@ function Hero() {
               Read The Code
             </button>
           </div>
-          <div className="mt-8 grid max-w-2xl grid-cols-3 border-y border-[rgba(198,161,91,.18)] py-5">
+          <div data-stat className="mt-8 grid max-w-2xl grid-cols-3 border-y border-[rgba(198,161,91,.18)] py-5">
             {[
               ['4', 'Villainess archetypes'],
               ['12', 'Core wardrobe pieces'],
@@ -545,32 +545,36 @@ function Journal() {
   return (
     <section id="journal" className="py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-10 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+        <div className="mb-12 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
           <div>
             <div className="mb-3 text-xs uppercase tracking-[.28em] text-[#C6A15B]">The Journal</div>
-            <h2 className="font-headline text-4xl text-[#F8F2E7] sm:text-6xl">Editorial assets, not posts.</h2>
+            <h2 className="font-headline text-4xl leading-[1.02] tracking-[-.02em] text-[#F8F2E7] sm:text-6xl">
+              Editorial assets, not posts.
+            </h2>
           </div>
           <p className="max-w-md text-sm leading-7 text-[#A99C86]">
             Written to rank, to pin and to sell. Every piece ends at the same place: the list, then The Oxblood Code.
           </p>
         </div>
 
-        <div className="grid gap-5 lg:grid-cols-3">
-          {articles.map((a) => (
-            <a key={a.slug} href={`/journal/${a.slug}`} className="card group block overflow-hidden">
-              <div
-                className="h-52 bg-cover bg-center transition duration-500 group-hover:scale-[1.03]"
-                style={{ backgroundImage: `linear-gradient(rgba(11,10,8,.08), rgba(11,10,8,.8)), url(${a.hero})` }}
-              />
-              <div className="p-6">
-                <div className="mb-3 flex items-center justify-between text-[10px] uppercase tracking-[.22em] text-[#C6A15B]">
-                  <span>{a.section}</span><span>{a.readMinutes} min</span>
+        <div className="grid gap-6 md:grid-cols-3">
+          {articles.map((a, i) => (
+            <a key={a.slug} href={`/journal/${a.slug}`} className="cover group block">
+              <div className="cover-frame">
+                <img src={a.heroPortrait} alt={a.heroAlt} loading="lazy" className="cover-img" />
+                <div className="cover-wash" />
+                <div className="cover-body">
+                  <div className="mb-3 flex items-center gap-3 text-[10px] uppercase tracking-[.26em] text-[#C6A15B]">
+                    <span>{String(i + 1).padStart(2, '0')}</span>
+                    <span className="h-px w-6 bg-[rgba(198,161,91,.55)]" />
+                    <span>{a.section}</span>
+                  </div>
+                  <h3 className="font-headline text-[26px] leading-[1.08] text-[#F8F2E7]">{a.title}</h3>
+                  <p className="cover-dek">{a.dek}</p>
+                  <span className="mt-5 inline-flex items-center gap-2 text-[10px] uppercase tracking-[.24em] text-[#C6A15B]">
+                    Read the piece <ArrowRight size={13} />
+                  </span>
                 </div>
-                <h3 className="font-headline text-2xl leading-tight text-[#EDE4D0]">{a.title}</h3>
-                <p className="mt-4 text-sm leading-6 text-[#A99C86]">{a.dek}</p>
-                <span className="mt-6 inline-flex items-center gap-2 text-xs uppercase tracking-[.2em] text-[#C6A15B]">
-                  Read the piece <ArrowRight size={14} />
-                </span>
               </div>
             </a>
           ))}

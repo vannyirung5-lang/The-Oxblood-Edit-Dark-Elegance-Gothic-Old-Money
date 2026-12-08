@@ -268,33 +268,36 @@ export default function ArticlePage({ slug }: { slug: string }) {
         </div>
       </header>
 
-      <main className="mx-auto max-w-3xl px-4 pb-24 pt-28 sm:px-6 sm:pt-36">
+      <section className="article-hero">
+        <img src={article.hero} alt={article.heroAlt} className="article-hero-img" />
+        <div className="article-hero-wash" />
+        <div className="article-hero-inner">
+          <div className="mb-6 flex flex-wrap items-center justify-center gap-4 text-[10px] uppercase tracking-[.3em] text-[#C6A15B]">
+            <span>{article.section}</span>
+            <span className="h-px w-10 bg-[rgba(198,161,91,.5)]" />
+            <span>{article.tag}</span>
+            <span className="inline-flex items-center gap-1 text-[#A99C86]"><Clock size={12} /> {article.readMinutes} min</span>
+          </div>
+          <h1 className="font-headline mx-auto max-w-4xl text-[2.6rem] leading-[1.02] tracking-[-.025em] text-[#F8F2E7] sm:text-6xl lg:text-7xl">
+            {article.title}
+          </h1>
+          <p className="mx-auto mt-7 max-w-2xl font-headline text-lg italic leading-relaxed text-[#D8CCB7] sm:text-2xl">
+            {article.dek}
+          </p>
+          <div className="mt-9 inline-flex items-center gap-3 border border-[rgba(198,161,91,.35)] bg-[rgba(11,10,8,.5)] px-5 py-3 text-[10px] uppercase tracking-[.26em] text-[#C6A15B] backdrop-blur-sm">
+            {article.kicker}
+          </div>
+        </div>
+        <div className="article-hero-cue" aria-hidden="true"><span /></div>
+      </section>
+
+      <main className="mx-auto max-w-[44rem] px-5 pb-24 pt-16 sm:px-6 sm:pt-20">
         <a href="/#journal" className="mb-8 inline-flex items-center gap-2 text-[11px] uppercase tracking-[.22em] text-[#A99C86] transition hover:text-[#EDE4D0]">
           <ArrowLeft size={14} /> The Journal
         </a>
 
-        <div className="mb-5 flex flex-wrap items-center gap-4 text-[10px] uppercase tracking-[.24em] text-[#C6A15B]">
-          <span>{article.section}</span>
-          <span className="h-px w-8 bg-[rgba(198,161,91,.4)]" />
-          <span>{article.tag}</span>
-          <span className="inline-flex items-center gap-1 text-[#A99C86]"><Clock size={12} /> {article.readMinutes} min</span>
-        </div>
+        <article className="prose-oxblood"><Prose body={article.body} /></article>
 
-        <h1 className="font-headline text-4xl leading-[1.04] tracking-[-.02em] text-[#F8F2E7] sm:text-6xl">
-          {article.title}
-        </h1>
-        <p className="mt-6 font-headline text-xl italic leading-relaxed text-[#C9BDA7] sm:text-2xl">{article.dek}</p>
-
-        <div className="premium-rule my-10" />
-
-        <img
-          src={article.hero}
-          alt={article.heroAlt}
-          loading="eager"
-          className="mb-12 aspect-[16/9] w-full border border-[rgba(198,161,91,.22)] object-cover"
-        />
-
-        <article><Prose body={article.body} /></article>
 
         <div className="premium-rule my-14" />
 
@@ -305,10 +308,10 @@ export default function ArticlePage({ slug }: { slug: string }) {
           <div className="grid gap-5 sm:grid-cols-2">
             {others.map((a) => (
               <a key={a.slug} href={`/journal/${a.slug}`} className="card group block overflow-hidden">
-                <div
-                  className="h-40 bg-cover bg-center transition duration-500 group-hover:scale-[1.04]"
-                  style={{ backgroundImage: `linear-gradient(rgba(11,10,8,.1), rgba(11,10,8,.8)), url(${a.hero})` }}
-                />
+                <div className="relative h-56 overflow-hidden">
+                  <img src={a.heroPortrait} alt={a.heroAlt} loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.06]" style={{ filter: 'grayscale(.35) contrast(1.08) brightness(.82)' }} />
+                  <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgba(110,20,35,.18), rgba(11,10,8,.85))' }} />
+                </div>
                 <div className="p-5">
                   <div className="mb-2 text-[10px] uppercase tracking-[.22em] text-[#C6A15B]">{a.section}</div>
                   <h3 className="font-headline text-xl leading-tight text-[#EDE4D0]">{a.title}</h3>

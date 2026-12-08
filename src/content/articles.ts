@@ -9,7 +9,9 @@ export type Article = {
   readMinutes: number;
   published: string;
   hero: string;
+  heroPortrait: string;
   heroAlt: string;
+  kicker: string;
   pinterest: string;
   body: string;
 };
@@ -25,7 +27,9 @@ export const articles: Article[] = [
     dek: 'The wardrobe begins with weight, proportion and refusal. Not another mood board.',
     readMinutes: 9,
     published: '2026-12-08',
-    hero: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1600&q=80',
+    hero: 'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=2000&q=85',
+    heroPortrait: 'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&h=1350&q=85',
+    kicker: 'Twelve pieces. Five colours. One loud thing.',
     heroAlt: 'Woman in a dark tailored coat against a shadowed wall, dark elegance capsule wardrobe',
     pinterest: 'The dark elegance capsule: 12 pieces, no costume gothic. Cut, weight and length specified, with the buying order that stops the February collapse.',
     body: `Most dark wardrobes fail in February. Not in September, when the coat is new and the intention is strong, but in February, when the cold has worn the romance off and the black pieces turn out to be four different blacks, three different weights and one silhouette repeated six times. A **dark elegance capsule wardrobe** does not fail then, because it was never built on mood. It was built on weight, proportion and refusal.
@@ -146,7 +150,9 @@ Twelve pieces, five colours, four alterations, one loud thing. That is the metho
     dek: 'Oxblood, brown-red and stained rose, chosen by undertone and occasion.',
     readMinutes: 8,
     published: '2026-12-08',
-    hero: 'https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=1600&q=80',
+    hero: 'https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=2000&q=85',
+    heroPortrait: 'https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=900&h=1350&q=85',
+    kicker: 'Three families. One undertone rule.',
     heroAlt: 'Dark lipstick and gold compact on a shadowed surface, vamp beauty flatlay',
     pinterest: 'The vamp lip, decided properly: how to choose oxblood, brown-red or stained rose by undertone, and the application that survives a whole dinner.',
     body: `A **vamp lipstick** is the cheapest way to change how a face is read, and the easiest thing to get wrong. Wrong undertone and it drains you. Wrong finish and it ages you by a decade. Wrong application and it has migrated into the corners of your mouth by the second course.
@@ -235,7 +241,9 @@ Three shades, one undertone rule, one application sequence. That is the whole va
     dek: 'Candlelight, glass, linen and one red object. No novelty decor.',
     readMinutes: 7,
     published: '2026-12-08',
-    hero: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1600&q=80',
+    hero: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=2000&q=85',
+    heroPortrait: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&h=1350&q=85',
+    kicker: 'Four objects. Nothing above the eye line.',
     heroAlt: 'Candlelit dark table setting with glassware and linen, moody Christmas tablescape',
     pinterest: 'A dark Christmas table in four objects: candlelight, glass, linen and one red thing. Moody, adult, and buildable from what you already own.',
     body: `A **dark Christmas table setting** is not a theme. It is a subtraction. Most holiday tables fail because they add: more ornaments, more tinsel, more novelty, more colour, until the table is decorated and the room is exhausting. The dark version does the opposite. Four objects, repeated with discipline, and the room does the work.
