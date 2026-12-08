@@ -224,53 +224,50 @@ function Header() {
 }
 
 function Hero() {
+  const go = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
   return (
-    <section id="home" className="relative overflow-hidden pt-28 sm:pt-32">
-      <div className="candle right-[-8rem] top-[-6rem]" />
-      <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 pb-20 sm:px-6 lg:grid-cols-[1.08fr_.92fr] lg:px-8 lg:pb-28">
-        <div className="reveal">
-          <div className="mb-5 inline-flex border border-[rgba(198,161,91,.28)] bg-[rgba(25,21,18,.72)] px-3 py-2 text-[10px] uppercase tracking-[.25em] text-[#C6A15B]">
-            Dark elegance · US / UK editorial desk
-          </div>
-          <div className="premium-rule mb-7 max-w-[14rem]"></div>
-          <h1 className="font-headline max-w-4xl text-5xl leading-[.94] tracking-[-.035em] text-[#F8F2E7] sm:text-7xl lg:text-8xl">
-            Dress like a secret.
-          </h1>
-          <p className="mt-6 max-w-2xl text-[15px] leading-8 text-[#D8CCB7] sm:text-lg sm:leading-9">
-            The Oxblood Edit is a media desk for women building a dark, polished, recognisable wardrobe:
-            gothic old money without costume, vamp beauty without noise, and a buying system that stops the February collapse.
-          </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <button className="btn" onClick={() => document.getElementById('quiz')?.scrollIntoView({ behavior: 'smooth' })}>
-              Take the quiz <ArrowRight size={16} />
-            </button>
-            <button className="btn secondary" onClick={() => document.getElementById('code')?.scrollIntoView({ behavior: 'smooth' })}>
-              Read The Code
-            </button>
-          </div>
-          <div data-stat className="mt-8 grid max-w-2xl grid-cols-3 border-y border-[rgba(198,161,91,.18)] py-5">
-            {[
-              ['4', 'Villainess archetypes'],
-              ['12', 'Core wardrobe pieces'],
-              ['21', 'Outfit formulas']
-            ].map(([n, l]) => (
-              <div key={l}>
-                <div className="font-display text-2xl text-[#C6A15B]">{n}</div>
-                <div className="mt-1 text-[10px] uppercase tracking-[.18em] text-[#A99C86]">{l}</div>
-              </div>
-            ))}
+    <section id="home" className="poster-hero">
+      <div className="poster-bg" aria-hidden="true">
+        <span className="bokeh b1" /><span className="bokeh b2" /><span className="bokeh b3" /><span className="bokeh b4" />
+      </div>
+
+      <div className="poster-stage">
+        <h1 className="poster-type">
+          <span className="pt-line">DRESS</span>
+          <span className="pt-line pt-2">LIKE&nbsp;A</span>
+          <span className="pt-script">secret</span>
+        </h1>
+
+        <div className="poster-figure">
+          <img
+            src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&h=1200&q=85"
+            alt="Woman in dark tailoring, dark elegance editorial"
+            loading="eager"
+          />
+          <div className="poster-seal" aria-hidden="true">
+            <svg viewBox="0 0 100 100" width="100%" height="100%">
+              <defs>
+                <radialGradient id="seal" cx="38%" cy="32%" r="75%">
+                  <stop offset="0%" stopColor="#E9CF93" />
+                  <stop offset="45%" stopColor="#C6A15B" />
+                  <stop offset="100%" stopColor="#7E5E26" />
+                </radialGradient>
+              </defs>
+              <circle cx="50" cy="50" r="46" fill="url(#seal)" stroke="#5A3F18" strokeWidth="1.5" />
+              <circle cx="50" cy="50" r="38" fill="none" stroke="rgba(90,63,24,.5)" strokeWidth="1" strokeDasharray="2 3" />
+              <text x="50" y="66" textAnchor="middle" fontFamily="Cinzel, serif" fontWeight="700" fontSize="34" fill="#4A3312">O</text>
+            </svg>
           </div>
         </div>
 
-        <div className="card reveal overflow-hidden p-3">
-          <div className="editorial-img" />
-          <div className="grid grid-cols-5 gap-1 p-3">
-            {['#6E1423', '#0B0A08', '#EDE4D0', '#C6A15B', '#3A3030'].map((c) => (
-              <div key={c} className="h-9" style={{ background: c }} />
-            ))}
-          </div>
-          <div className="px-3 pb-4 text-xs leading-6 text-[#A99C86]">
-            Visual rule: one loud thing. Candlelight. Oxblood against black. Parchment where the eye needs relief.
+        <div className="poster-quote">
+          <p>
+            Style is not noise. <strong>It is the discipline of leaving things out.</strong> Dress like you have a secret, and let the room do the guessing.
+          </p>
+          <div className="poster-byline">— Clara Vance, Editor-in-Chief</div>
+          <div className="poster-actions">
+            <button className="btn" onClick={() => go('quiz')}>Take the quiz <ArrowRight size={16} /></button>
+            <button className="btn secondary" onClick={() => go('code')}>Read The Code</button>
           </div>
         </div>
       </div>
