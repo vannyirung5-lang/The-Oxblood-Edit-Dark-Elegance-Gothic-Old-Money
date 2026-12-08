@@ -272,3 +272,98 @@ section {
     animation: none;
   }
 }
+
+/* ===== Premium scroll-reveal motion ===== */
+.pre-reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  filter: blur(6px);
+  will-change: opacity, transform, filter;
+}
+
+.pre-reveal.in-view {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+  transition:
+    opacity .9s var(--ease-out) var(--d, 0ms),
+    transform .9s var(--ease-out) var(--d, 0ms),
+    filter .9s var(--ease-out) var(--d, 0ms);
+}
+
+.quiz-option.pre-reveal {
+  transform: translateX(-18px);
+}
+.quiz-option.pre-reveal.in-view {
+  transform: translateX(0);
+}
+
+/* Override the old load-time reveal so it doesn't double-fire */
+.reveal { animation: none; }
+
+/* Slow ken-burns on editorial imagery */
+.editorial-img {
+  transform: scale(1.06);
+  transition: transform .6s var(--ease-out);
+}
+.editorial-img.in-view {
+  animation: ken-burns 18s ease-in-out infinite alternate;
+}
+@keyframes ken-burns {
+  from { transform: scale(1.04) translate(0, 0); }
+  to   { transform: scale(1.12) translate(-1.5%, -2%); }
+}
+
+/* Journal card image zoom already exists; add smooth luxe lift */
+.card {
+  transition:
+    transform .4s var(--ease-out),
+    border-color .4s ease,
+    box-shadow .4s ease;
+}
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--line-strong);
+  box-shadow: 0 34px 100px rgba(0,0,0,.42);
+}
+
+/* Shimmer sweep across gold rules */
+.premium-rule {
+  position: relative;
+  overflow: hidden;
+}
+.premium-rule.in-view::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(248,242,231,.85), transparent);
+  transform: translateX(-120%);
+  animation: shimmer 2.4s var(--ease-out) .3s;
+}
+@keyframes shimmer {
+  to { transform: translateX(120%); }
+}
+
+/* Button sheen on hover */
+.btn { position: relative; overflow: hidden; }
+.btn::after {
+  content: "";
+  position: absolute;
+  top: 0; left: -75%;
+  width: 50%; height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(248,242,231,.28), transparent);
+  transform: skewX(-20deg);
+  transition: left .55s var(--ease-out);
+}
+.btn:hover::after { left: 130%; }
+
+/* Progress bar in quiz gets a smoother fill */
+#quiz .h-1 > div {
+  transition: width .6s var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pre-reveal { opacity: 1 !important; transform: none !important; filter: none !important; }
+  .editorial-img.in-view { animation: none; }
+  .premium-rule.in-view::after { animation: none; }
+}
