@@ -555,3 +555,37 @@ section {
   .article-hero-img { animation: none; transform: scale(1.04); }
   .article-hero-cue span { animation: none; }
 }
+
+/* ===== Affiliate video module ===== */
+.affiliate-video {
+  min-height: 560px;
+  aspect-ratio: 4 / 5;
+}
+
+.affiliate-video-placeholder {
+  height: 100%;
+  min-height: 560px;
+  display: flex;
+  align-items: end;
+  padding: 1.4rem;
+  background:
+    linear-gradient(180deg, rgba(11,10,8,.12), rgba(11,10,8,.96)),
+    radial-gradient(circle at 50% 24%, rgba(110,20,35,.50), transparent 44%),
+    url("https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&h=1350&q=85") center/cover;
+  filter: grayscale(.24) contrast(1.08);
+}
+
+.affiliate-video-frame {
+  width: 100%;
+  border: 1px solid rgba(237,228,208,.18);
+  background: rgba(11,10,8,.58);
+  backdrop-filter: blur(10px);
+  padding: 1.5rem;
+}
+
+@media (max-width: 768px) {
+  .affiliate-video,
+  .affiliate-video-placeholder {
+    min-height: 430px;
+  }
+}

@@ -12,6 +12,7 @@ import {
   PenLine,
   ShieldCheck,
   Sparkles,
+  ExternalLink,
   X
 } from 'lucide-react';
 
@@ -59,6 +60,16 @@ const archetypes: Record<ArchetypeKey, {
     firstMove: 'Name the hard element in today’s outfit. If you cannot name it, add the boot, the leather or the black knit.',
     palette: ['#0B0A08', '#EDE4D0', '#6E1423', '#8A6472', '#C6A15B']
   }
+};
+
+
+const affiliatePick = {
+  title: 'The Oxblood Find',
+  eyebrow: 'Affiliate edit',
+  description: 'A single dark-elegance piece selected for the wardrobe mood: oxblood, old-money polish, and enough severity to avoid costume gothic.',
+  url: 'https://etsy.me/49JyKis',
+  videoUrl: '',
+  disclosure: 'Affiliate disclosure: if you buy through this link, The Oxblood Edit may earn a commission at no extra cost to you.'
 };
 
 const questions: Array<{ q: string; options: Array<{ text: string; score: ArchetypeKey }> }> = [
@@ -541,6 +552,79 @@ function EditorialPillars() {
   );
 }
 
+
+function AffiliateSection() {
+  function clickAffiliate() {
+    track('affiliate_click', {
+      url: affiliatePick.url,
+      placement: 'homepage_oxblood_find'
+    });
+  }
+
+  return (
+    <section id="affiliate-edit" className="border-y border-[rgba(198,161,91,.16)] bg-[rgba(237,228,208,.025)] py-20 sm:py-28">
+      <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-[1.05fr_.95fr] lg:px-8">
+        <div>
+          <div className="mb-4 text-xs uppercase tracking-[.28em] text-[#C6A15B]">{affiliatePick.eyebrow}</div>
+          <h2 className="font-headline text-4xl leading-[1.02] tracking-[-.02em] text-[#F8F2E7] sm:text-6xl">
+            A piece worth opening in another tab.
+          </h2>
+          <p className="mt-6 max-w-2xl text-[15px] leading-8 text-[#D8CCB7] sm:text-lg sm:leading-9">
+            {affiliatePick.description}
+          </p>
+
+          <div className="mt-8 card p-5 sm:p-6">
+            <div className="mb-3 font-display text-sm uppercase tracking-[.2em] text-[#EDE4D0]">
+              {affiliatePick.title}
+            </div>
+            <p className="text-sm leading-7 text-[#A99C86]">
+              Buy only if it solves a real wardrobe problem: colour, texture, proportion or a missing statement piece. No random aesthetic spending.
+            </p>
+            <a
+              href={affiliatePick.url}
+              target="_blank"
+              rel="nofollow sponsored noopener noreferrer"
+              onClick={clickAffiliate}
+              className="btn mt-6 w-full sm:w-auto"
+            >
+              View the Etsy find <ExternalLink size={15} />
+            </a>
+            <p className="mt-4 text-[11px] leading-5 text-[#8F8370]">
+              {affiliatePick.disclosure}
+            </p>
+          </div>
+        </div>
+
+        <div className="affiliate-video card overflow-hidden">
+          {affiliatePick.videoUrl ? (
+            <video
+              src={affiliatePick.videoUrl}
+              autoPlay
+              muted
+              loop
+              playsInline
+              controls
+              className="h-full w-full object-cover"
+            />
+          ) : (
+            <div className="affiliate-video-placeholder">
+              <div className="affiliate-video-frame">
+                <div className="text-[10px] uppercase tracking-[.3em] text-[#C6A15B]">Video slot</div>
+                <div className="mt-5 font-headline text-3xl italic leading-tight text-[#F8F2E7]">
+                  Add the product video here.
+                </div>
+                <p className="mt-5 text-sm leading-7 text-[#A99C86]">
+                  Send the public video URL or upload the file, and this frame becomes the moving product visual.
+                </p>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Journal() {
   return (
     <section id="journal" className="py-20 sm:py-28">
@@ -658,6 +742,7 @@ export default function App() {
         <EditorialPillars />
         <ProductSection />
         <QuizSection />
+        <AffiliateSection />
         <Journal />
         <Dispatch />
       </main>
