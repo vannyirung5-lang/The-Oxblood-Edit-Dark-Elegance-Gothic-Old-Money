@@ -240,10 +240,11 @@ function Hero() {
           <div className="mb-5 inline-flex border border-[rgba(198,161,91,.28)] bg-[rgba(25,21,18,.72)] px-3 py-2 text-[10px] uppercase tracking-[.25em] text-[#C6A15B]">
             Dark elegance · US / UK editorial desk
           </div>
-          <h1 className="font-headline max-w-4xl text-5xl leading-[.96] text-[#F8F2E7] sm:text-7xl lg:text-8xl">
+          <div className="premium-rule mb-7 max-w-[14rem]"></div>
+          <h1 className="font-headline max-w-4xl text-5xl leading-[.94] tracking-[-.035em] text-[#F8F2E7] sm:text-7xl lg:text-8xl">
             Dress like a secret.
           </h1>
-          <p className="mt-6 max-w-2xl text-base leading-8 text-[#CFC3AD] sm:text-lg">
+          <p className="mt-6 max-w-2xl text-[15px] leading-8 text-[#D8CCB7] sm:text-lg sm:leading-9">
             The Oxblood Edit is a media desk for women building a dark, polished, recognisable wardrobe:
             gothic old money without costume, vamp beauty without noise, and a buying system that stops the February collapse.
           </p>
@@ -365,9 +366,9 @@ function NewsletterForm({ source, archetype }: { source: string; archetype?: Arc
 
 function ProductSection() {
   return (
-    <section id="code" className="border-y border-[rgba(198,161,91,.16)] bg-[rgba(237,228,208,.03)] py-20 sm:py-28">
+    <section id="code" className="border-y border-[rgba(198,161,91,.16)] bg-[rgba(237,228,208,.035)] py-20 sm:py-28">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[.9fr_1.1fr] lg:px-8">
-        <div className="card p-6 sm:p-8">
+        <div className="card p-6 sm:p-8 reveal">
           <div className="aspect-[4/5] border border-[rgba(198,161,91,.25)] bg-[#0B0A08] p-8">
             <div className="flex h-full flex-col justify-between border border-[rgba(237,228,208,.16)] p-6 text-center">
               <div className="text-[10px] uppercase tracking-[.3em] text-[#C6A15B]">The Oxblood Edit</div>
@@ -485,7 +486,7 @@ function QuizSection() {
                   <button
                     key={option.text}
                     onClick={() => choose(i)}
-                    className="group border border-[rgba(198,161,91,.18)] bg-[rgba(11,10,8,.55)] p-5 text-left text-[#CFC3AD] transition hover:border-[#C6A15B] hover:bg-[rgba(110,20,35,.18)]"
+                    className="quiz-option group border border-[rgba(198,161,91,.18)] bg-[rgba(11,10,8,.55)] p-5 text-left text-[#D8CCB7] hover:border-[#C6A15B] hover:bg-[rgba(110,20,35,.18)]"
                   >
                     <span className="flex items-center justify-between gap-5">
                       <span>{option.text}</span>
