@@ -1,109 +1,116 @@
 @import "tailwindcss";
 
-@theme {
-  --color-black: #0A0A0A;
-  --color-charcoal: #1A1A1A;
-  --color-oxblood: #5C0A0A;
-  --color-oxblood-dk: #3D0707;
-  --color-bone: #F5F5F0;
-  --color-gold: #D4AF37;
-  --color-grey: #9A9A9A;
-
-  --font-cinzel: "Cinzel", Georgia, serif;
-  --font-playfair: "Playfair Display", Georgia, serif;
-  --font-inter: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-}
-
 :root {
-  --black: #0A0A0A;
-  --charcoal: #1A1A1A;
-  --oxblood: #5C0A0A;
-  --oxblood-dk: #3D0707;
-  --bone: #F5F5F0;
-  --gold: #D4AF37;
-  --grey: #9A9A9A;
+  --jet: #0B0A08;
+  --ink: #11100D;
+  --charcoal: #191512;
+  --oxblood: #6E1423;
+  --oxblood-dark: #3D0710;
+  --parchment: #EDE4D0;
+  --bone: #F8F2E7;
+  --gold: #C6A15B;
+  --muted: #A99C86;
+  --line: rgba(198, 161, 91, .22);
 }
 
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; background: var(--jet); }
 body {
-  background-color: var(--black);
+  margin: 0;
+  background:
+    radial-gradient(circle at 78% 12%, rgba(110,20,35,.32), transparent 28rem),
+    radial-gradient(circle at 12% 32%, rgba(198,161,91,.10), transparent 24rem),
+    linear-gradient(180deg, #0B0A08 0%, #120B0C 50%, #0B0A08 100%);
+  color: var(--parchment);
+  font-family: Inter, system-ui, sans-serif;
+  overflow-x: hidden;
+}
+::selection { background: var(--oxblood); color: var(--bone); }
+
+.font-display { font-family: Cinzel, Georgia, serif; }
+.font-headline { font-family: "Playfair Display", Georgia, serif; }
+.font-body { font-family: Inter, system-ui, sans-serif; }
+
+.grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: .06;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.candle {
+  position: absolute;
+  width: 30rem;
+  height: 30rem;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(198,161,91,.22), rgba(110,20,35,.14) 38%, transparent 70%);
+  filter: blur(18px);
+  animation: breathe 7s ease-in-out infinite;
+}
+@keyframes breathe {
+  0%, 100% { transform: scale(1); opacity: .65; }
+  50% { transform: scale(1.08); opacity: .95; }
+}
+
+.reveal { animation: reveal .8s ease both; }
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.card {
+  background: linear-gradient(145deg, rgba(25,21,18,.94), rgba(11,10,8,.92));
+  border: 1px solid var(--line);
+  box-shadow: 0 24px 80px rgba(0,0,0,.35);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+  min-height: 48px;
+  padding: .95rem 1.25rem;
+  border: 1px solid rgba(198,161,91,.42);
+  background: var(--oxblood);
   color: var(--bone);
-  font-family: var(--font-inter);
-  overflow-x: hidden;
-  width: 100%;
-  -webkit-text-size-adjust: 100%;
-  -webkit-tap-highlight-color: transparent;
+  font: 700 .72rem/1 Inter, sans-serif;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  transition: transform .22s ease, background .22s ease, border-color .22s ease;
 }
+.btn:hover { transform: translateY(-2px); background: #83182b; border-color: var(--gold); }
+.btn.secondary { background: transparent; color: var(--parchment); }
+.btn.secondary:hover { background: rgba(237,228,208,.06); }
 
-html {
-  overflow-x: hidden;
-  width: 100%;
-  scroll-behavior: smooth;
-}
-
-/* iOS Safari prevent zoom on focus */
-@media screen and (max-width: 768px) {
-  input, select, textarea {
-    font-size: 16px !important;
-  }
-}
-
-/* Typography Utility Classes */
-.font-display {
-  font-family: var(--font-cinzel), serif;
-}
-
-.font-headline {
-  font-family: var(--font-playfair), Georgia, serif;
-}
-
-.font-body {
-  font-family: var(--font-inter), sans-serif;
-}
-
-/* Custom Film Grain Texture */
-.grain-overlay {
+.editorial-img {
+  min-height: 360px;
+  background:
+    linear-gradient(135deg, rgba(11,10,8,.15), rgba(11,10,8,.78)),
+    url("https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1600&q=80") center/cover;
   position: relative;
 }
-.grain-overlay::after {
+.editorial-img::after {
   content: "";
   position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.035'/%3E%3C/svg%3E");
-  z-index: 1;
+  inset: 1rem;
+  border: 1px solid rgba(237,228,208,.18);
 }
 
-/* Subtle luxury scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+input, button { font: inherit; }
+input {
+  width: 100%;
+  border: 1px solid rgba(198,161,91,.24);
+  background: rgba(11,10,8,.78);
+  color: var(--bone);
+  padding: 1rem;
+  outline: none;
 }
-::-webkit-scrollbar-track {
-  background: #0A0A0A;
-}
-::-webkit-scrollbar-thumb {
-  background: #1A1A1A;
-  border-radius: 2px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #5C0A0A;
-}
+input:focus { border-color: var(--gold); }
 
-/* Hide scrollbars for clean horizontal tab scrolling while maintaining swipe gesture */
-.scrollbar-none {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
+@media (max-width: 768px) {
+  .editorial-img { min-height: 260px; }
 }
-.scrollbar-none::-webkit-scrollbar {
-  display: none;
-}
-
-/* Chiaroscuro vignette */
-.chiaroscuro-gradient {
-  background: radial-gradient(circle at 75% 50%, rgba(26, 26, 26, 0.4) 0%, rgba(10, 10, 10, 0.95) 75%, #0A0A0A 100%);
-}
-
-.oxblood-fade-edge {
-  border-color: rgba(92, 10, 10, 0.35);
-}
-
