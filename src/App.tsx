@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { articles } from './content/articles';
 import {
   ArrowRight,
   BookOpen,
@@ -117,26 +118,6 @@ const questions: Array<{ q: string; options: Array<{ text: string; score: Archet
   }
 ];
 
-const articles = [
-  {
-    section: 'Style',
-    title: 'The Dark Elegance Capsule: 12 Pieces, No Costume Gothic',
-    dek: 'The wardrobe begins with weight, proportion and refusal. Not another mood board.',
-    tag: 'Capsule wardrobe'
-  },
-  {
-    section: 'Beauty',
-    title: 'The Midnight Lip: Vamp Beauty That Survives Dinner',
-    dek: 'Oxblood, brown-red and stained rose, chosen by undertone and occasion.',
-    tag: 'Vamp beauty'
-  },
-  {
-    section: 'Interiors',
-    title: 'The Oxblood Table: A Dark Christmas in Four Objects',
-    dek: 'Candlelight, glass, linen and one red object. No novelty decor.',
-    tag: 'Moody interiors'
-  }
-];
 
 function sessionId() {
   const key = 'oxblood_session_id';
@@ -570,31 +551,28 @@ function Journal() {
             <h2 className="font-headline text-4xl text-[#F8F2E7] sm:text-6xl">Editorial assets, not posts.</h2>
           </div>
           <p className="max-w-md text-sm leading-7 text-[#A99C86]">
-            These are the first commercial pillars. They will become SEO pages, Pinterest pins and email topics.
+            Written to rank, to pin and to sell. Every piece ends at the same place: the list, then The Oxblood Code.
           </p>
         </div>
 
         <div className="grid gap-5 lg:grid-cols-3">
-          {articles.map((a, i) => (
-            <article key={a.title} className="card group overflow-hidden">
-              <div className="h-52 bg-cover bg-center transition duration-500 group-hover:scale-[1.03]" style={{
-                backgroundImage: `linear-gradient(rgba(11,10,8,.08), rgba(11,10,8,.8)), url(${[
-                  'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=80',
-                  'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=900&q=80',
-                  'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80'
-                ][i]})`
-              }} />
+          {articles.map((a) => (
+            <a key={a.slug} href={`/journal/${a.slug}`} className="card group block overflow-hidden">
+              <div
+                className="h-52 bg-cover bg-center transition duration-500 group-hover:scale-[1.03]"
+                style={{ backgroundImage: `linear-gradient(rgba(11,10,8,.08), rgba(11,10,8,.8)), url(${a.hero})` }}
+              />
               <div className="p-6">
                 <div className="mb-3 flex items-center justify-between text-[10px] uppercase tracking-[.22em] text-[#C6A15B]">
-                  <span>{a.section}</span><span>{a.tag}</span>
+                  <span>{a.section}</span><span>{a.readMinutes} min</span>
                 </div>
                 <h3 className="font-headline text-2xl leading-tight text-[#EDE4D0]">{a.title}</h3>
                 <p className="mt-4 text-sm leading-6 text-[#A99C86]">{a.dek}</p>
-                <button className="mt-6 inline-flex items-center gap-2 text-xs uppercase tracking-[.2em] text-[#C6A15B]">
-                  Coming into the archive <ArrowRight size={14} />
-                </button>
+                <span className="mt-6 inline-flex items-center gap-2 text-xs uppercase tracking-[.2em] text-[#C6A15B]">
+                  Read the piece <ArrowRight size={14} />
+                </span>
               </div>
-            </article>
+            </a>
           ))}
         </div>
       </div>
